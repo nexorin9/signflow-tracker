@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  signflow-tracker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: signflow-tracker
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATA_DIR=/app/data
+      - LOG_DIR=/app/logs
+      - OVERDUE_WARNING_MINUTES=1440
+      - OVERDUE_CRITICAL_MINUTES=4320
+      - ENABLE_WEBHOOK=false
+      # Uncomment and configure below for webhook integration
+      # - ENABLE_WEBHOOK=true
+      # - WECHAT_WEBHOOK_URL=https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=YOUR_KEY
+      # - DINGTALK_WEBHOOK_URL=https://oapi.dingtalk.com/robot/send?access_token=YOUR_TOKEN
+    volumes:
+      # Mount data directory for persistence
+      - signflow-data:/app/data
+      # Mount logs directory for runtime logs
+      - signflow-logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  signflow-data:
+    driver: local
+  signflow-logs:
+    driver: local

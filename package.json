@@ -1,0 +1,59 @@
+{
+  "name": "signflow-tracker",
+  "version": "1.0.0",
+  "description": "多部门会签进度催办透视墙 - 实时显示多部门会签申请在哪个节点卡住、谁还没签、预计超时多久",
+  "main": "dist/server/index.js",
+  "scripts": {
+    "dev": "ts-node src/server/index.ts",
+    "dev:web": "vite --config src/web/vite.config.ts",
+    "build": "tsc",
+    "build:web": "vite build --config src/web/vite.config.ts",
+    "lint": "eslint src/**/*.ts",
+    "lint:web": "eslint src/web/src/**/*.ts src/web/src/**/*.tsx",
+    "test": "jest",
+    "generate-data": "ts-node src/cli/generator.ts"
+  },
+  "keywords": [
+    "signflow",
+    "tracking",
+    "hospital"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@tanstack/react-query": "^5.100.6",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.6.0",
+    "@types/ws": "^8.18.1",
+    "@typescript-eslint/eslint-plugin": "^8.59.1",
+    "@typescript-eslint/parser": "^8.59.1",
+    "cors": "^2.8.6",
+    "eslint": "^10.2.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
+    "express": "^5.2.1",
+    "helmet": "^8.1.0",
+    "prettier": "^3.8.3",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-router-dom": "^7.14.2",
+    "uuid": "^14.0.0",
+    "ws": "^8.20.0",
+    "zustand": "^5.0.12"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/jest": "^30.0.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/supertest": "^7.2.0",
+    "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react": "^6.0.1",
+    "jest": "^30.3.0",
+    "supertest": "^7.2.2",
+    "ts-jest": "^29.4.9",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.10"
+  }
+}
